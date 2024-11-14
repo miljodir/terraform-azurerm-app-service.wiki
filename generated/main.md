@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-app-service?ref=1.3.1"
+  source = "git@github.com:miljodir/terraform-azurerm-app-service?ref=1.4.2"
 
   # also any inputs for the module (see below)
 }
@@ -128,6 +128,7 @@ No resources.
 | <a name="output_app_service_container"></a> [app\_service\_container](#output\_app\_service\_container) | App Service Container (Container WebApp) output object if Container is choosen. Please refer to `./modules/container-web-app/README.md` |
 | <a name="output_app_service_linux"></a> [app\_service\_linux](#output\_app\_service\_linux) | App Service Linux (Linux WebApp) output object if Linux is choosen. Please refer to `./modules/linux-web-app/README.md` |
 | <a name="output_app_service_windows"></a> [app\_service\_windows](#output\_app\_service\_windows) | App Service Windows (Windows WebApp) output object if Windows is choosen. Please refer to `./modules/windows-web-app/README.md` |
+| <a name="output_name_suffix"></a> [name\_suffix](#output\_name\_suffix) | Suffix to append to the App Service name |
 | <a name="output_service_plan"></a> [service\_plan](#output\_service\_plan) | Service Plan output object. Please refer to https://github.com/claranet/terraform-azurerm-app-service-plan/blob/master/README.md#outputs |
 <!-- END_TF_DOCS -->
 <!-- END DOCS -->
@@ -135,10 +136,26 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.4.2 (2024-11-14)
+* PR [#6](https://github.com/miljodir/terraform-azurerm-app-service/pull/6) - Add name suffix variable as output
+
+```
+Since this variable is static, it can be useful when using module keys in a for_each, e.g.
+
+resource "azurerm_role_assignment" "workload_identity_kv_secrets_user" {
+  for_each = {
+    for app in [module.api_app, module.admin_app] : app.name_suffix => app.app_service_windows.app_service_identity_service_principal_id
+  }
+  scope                = module.key_vault.key_vault.id
+  principal_id         = each.value
+  principal_type       = "ServicePrincipal"
+  role_definition_name = "Key Vault Secrets User"
+}
+```
+
 ## 1.3.1 (2024-09-02)
 * PR [#5](https://github.com/miljodir/terraform-azurerm-app-service/pull/5) - Ensure terraform uses azurerm 4.0 provider
 
 ```
 support azurerm 4.0
 ```
-
