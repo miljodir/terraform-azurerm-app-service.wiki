@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-app-service?ref=1.4.3"
+  source = "git@github.com:miljodir/terraform-azurerm-app-service?ref=1.4.4"
 
   # also any inputs for the module (see below)
 }
@@ -136,6 +136,13 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.4.4 (2025-01-28)
+* PR [#8](https://github.com/miljodir/terraform-azurerm-app-service/pull/8) - ignore changes to ttl & tags on dns records
+
+```
+ignore changes to ttl & tags on dns records
+```
+
 ## 1.4.3 (2025-01-15)
 * PR [#7](https://github.com/miljodir/terraform-azurerm-app-service/pull/7) - ignore changes to private_dns_zone_group in private endpoint resources
 
