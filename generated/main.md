@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-app-service?ref=1.4.4"
+  source = "git@github.com:miljodir/terraform-azurerm-app-service?ref=1.6.0"
 
   # also any inputs for the module (see below)
 }
@@ -39,6 +39,7 @@ No providers.
 |------|--------|---------|
 | <a name="module_container_web_app"></a> [container\_web\_app](#module\_container\_web\_app) | ./modules/container-web-app | n/a |
 | <a name="module_linux_web_app"></a> [linux\_web\_app](#module\_linux\_web\_app) | ./modules/linux-web-app | n/a |
+| <a name="module_network_vars"></a> [network\_vars](#module\_network\_vars) | git@github.com:miljodir/cp-shared.git//modules/public_nw_ips | public_nw_ips/v1 |
 | <a name="module_service_plan"></a> [service\_plan](#module\_service\_plan) | miljodir/app-service-plan/azurerm | ~> 1.0 |
 | <a name="module_windows_web_app"></a> [windows\_web\_app](#module\_windows\_web\_app) | ./modules/windows-web-app | n/a |
 
@@ -136,6 +137,13 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.6.0 (2025-02-04)
+* PR [#11](https://github.com/miljodir/terraform-azurerm-app-service/pull/11) - removes dns record from module
+
+```
+removes dns record from module
+```
+
 ## 1.4.4 (2025-01-28)
 * PR [#8](https://github.com/miljodir/terraform-azurerm-app-service/pull/8) - ignore changes to ttl & tags on dns records
 
