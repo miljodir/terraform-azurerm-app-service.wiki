@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-app-service?ref=1.6.0"
+  source = "git@github.com:miljodir/terraform-azurerm-app-service?ref=1.6.2"
 
   # also any inputs for the module (see below)
 }
@@ -25,7 +25,7 @@ module "main" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.3 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5 |
 | <a name="requirement_azurecaf"></a> [azurecaf](#requirement\_azurecaf) | ~> 1.2, >= 1.2.22 |
 | <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | > 3.0, < 5.0 |
 
@@ -137,6 +137,13 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.6.2 (2025-03-03)
+* PR [#13](https://github.com/miljodir/terraform-azurerm-app-service/pull/13) - Use TLS 1.3 in test environments
+
+```
+- **Use min tls 1.3 unless in prod env**
+```
+
 ## 1.6.0 (2025-02-04)
 * PR [#11](https://github.com/miljodir/terraform-azurerm-app-service/pull/11) - removes dns record from module
 
