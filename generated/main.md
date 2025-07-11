@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-app-service?ref=1.6.3"
+  source = "git@github.com:miljodir/terraform-azurerm-app-service?ref=1.6.4"
 
   # also any inputs for the module (see below)
 }
@@ -119,6 +119,7 @@ No resources.
 | <a name="input_sticky_settings"></a> [sticky\_settings](#input\_sticky\_settings) | Lists of connection strings and app settings to prevent from swapping between slots. | <pre>object({<br>    app_setting_names       = optional(list(string))<br>    connection_string_names = optional(list(string))<br>  })</pre> | `null` | no |
 | <a name="input_unique"></a> [unique](#input\_unique) | Unique string to ensure uniqueness of resources. | `string` | `null` | no |
 | <a name="input_use_caf_naming"></a> [use\_caf\_naming](#input\_use\_caf\_naming) | Use the Azure CAF naming provider to generate default resource name. `custom_name` override this if set. Legacy default name is used if this is set to `false`. | `bool` | `true` | no |
+| <a name="input_vnet_image_pull_enabled"></a> [vnet\_image\_pull\_enabled](#input\_vnet\_image\_pull\_enabled) | Whether to enable VNet integration for image pulls. | `bool` | `false` | no |
 | <a name="input_web_app_key_vault_id"></a> [web\_app\_key\_vault\_id](#input\_web\_app\_key\_vault\_id) | ID of the existing key vault to grant read access to the web app identity. | `string` | `null` | no |
 | <a name="input_worker_count"></a> [worker\_count](#input\_worker\_count) | The number of Workers (instances) to be allocated. | `number` | `null` | no |
 
@@ -137,6 +138,13 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.6.4 (2025-07-11)
+* PR [#15](https://github.com/miljodir/terraform-azurerm-app-service/pull/15) - Add new attribute causing issues
+
+```
+Needs to be set to true in ASE web apps
+```
+
 ## 1.6.3 (2025-04-03)
 * PR [#14](https://github.com/miljodir/terraform-azurerm-app-service/pull/14) - TLS1.3 in all environments
 
