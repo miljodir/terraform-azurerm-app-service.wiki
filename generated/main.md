@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-app-service?ref=1.6.4"
+  source = "git@github.com:miljodir/terraform-azurerm-app-service?ref=1.8.0"
 
   # also any inputs for the module (see below)
 }
@@ -27,7 +27,7 @@ module "main" {
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5 |
 | <a name="requirement_azurecaf"></a> [azurecaf](#requirement\_azurecaf) | ~> 1.2, >= 1.2.22 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | > 3.0, < 5.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | > 4.0, < 6.0 |
 
 ## Providers
 
@@ -138,6 +138,14 @@ No resources.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.8.0 (2026-07-29)
+* PR [#18](https://github.com/miljodir/terraform-azurerm-app-service/pull/18) - Multi-repo update: support azurerm 5.0
+
+```
+Upgrades the module's constraints to work with azurerm 5.0
+Fixes breaking changes in the upgrade (if any)
+```
+
 ## 1.6.4 (2025-07-11)
 * PR [#15](https://github.com/miljodir/terraform-azurerm-app-service/pull/15) - Add new attribute causing issues
 
